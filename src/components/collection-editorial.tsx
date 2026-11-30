@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { campaign, type CampaignPhoto } from '@/lib/imagery';
 import { Asset } from './editorial';
@@ -15,7 +16,7 @@ function EditorialImage({ photo, caption, href, placement, monochrome = false, p
     <Link href={href} className={`collection-editorial-image ${placement}${monochrome ? ' is-monochrome' : ''}`}>
       <figure>
         <Asset photo={photo} position={position} sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 44vw" />
-        <figcaption>{caption}<span aria-hidden="true">↗</span></figcaption>
+        <figcaption>{caption}<ArrowUpRight className="link-arrow" size={13} strokeWidth={1.5} aria-hidden="true" /></figcaption>
       </figure>
     </Link>
   );
@@ -39,7 +40,7 @@ export function CollectionEditorial() {
 
         <div className="collection-editorial-note collection-editorial-aside">
           <p>For the moments you dress for, and the ones that simply happen. Find a piece that feels like you, and make it part of your story.</p>
-          <Link href="/collections/">Explore the collection <span aria-hidden="true">↗</span></Link>
+          <Link href="/collections/">Explore the collection <ArrowUpRight className="link-arrow" size={13} strokeWidth={1.5} aria-hidden="true" /></Link>
         </div>
 
         <EditorialImage placement="collection-editorial-necklace" photo={campaign.c2342} caption="A study in detail · Necklaces" href="/products/necklaces/" position="50% 40%" />

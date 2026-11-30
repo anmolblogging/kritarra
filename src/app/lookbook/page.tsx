@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { KritarraLockup, KritarraSymbol } from '@/components/logo';
@@ -109,7 +110,7 @@ export default function Lookbook() {
     <section className="lb-close" aria-label="Private appointments">
       <KritarraLockup className="lb-close-logo" tone="gold" />
       <p>To see a piece from these pages in person, arrange a private appointment.</p>
-      <Link href="/contact/" className="text-link light">Request a private viewing<span aria-hidden="true">↗</span></Link>
+      <Link href="/contact/" className="text-link light">Request a private viewing<ArrowUpRight className="link-arrow" size={13} strokeWidth={1.5} aria-hidden="true" /></Link>
     </section>
   </main>;
 }

@@ -565,3 +565,7 @@ h1,h2,h3{font-weight:400}
 
 /* Instagram grid: portrait tiles in the photographs' own 4:5 shape, so nothing is cropped away. */
 :root .social-grid .asset{height:auto;aspect-ratio:4/5}
+
+/* Link arrows are drawn as line icons (a text arrow turns into an emoji on iPhone). Text links keep them hidden, as before. */
+.link-arrow{display:inline-block;flex:none;vertical-align:-1px}
+.text-link>.link-arrow{display:none}

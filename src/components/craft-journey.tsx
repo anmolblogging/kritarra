@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { craftJourneyChapters, type JourneyChapter } from '@/lib/craft-journey';
 import './craft-journey.css';
@@ -85,7 +85,7 @@ export function CraftJourney({ chapters = craftJourneyChapters }: {
           <div className="journey-chapter-meta"><span>The art of making</span><span className="journey-number">{chapter.number} / {total}</span></div>
           <h3>{chapter.title}</h3>
           <p>{chapter.description}</p>
-          {chapter.ctaLabel && chapter.ctaHref && <Link href={chapter.ctaHref} className="text-link light">{chapter.ctaLabel}<span aria-hidden="true">↗</span></Link>}
+          {chapter.ctaLabel && chapter.ctaHref && <Link href={chapter.ctaHref} className="text-link light">{chapter.ctaLabel}<ArrowUpRight className="link-arrow" size={13} strokeWidth={1.5} aria-hidden="true" /></Link>}
         </article>)}
       </div>
       <div className="journey-progress-column" aria-hidden="true">
@@ -138,7 +138,7 @@ function JourneyCarousel({ chapters, total }: { chapters: readonly JourneyChapte
         <span className="journey-card-number">{chapter.number} / {total}</span>
         <h3>{chapter.title}</h3>
         <p>{chapter.description}</p>
-        {chapter.ctaLabel && chapter.ctaHref && <Link href={chapter.ctaHref} className="text-link light">{chapter.ctaLabel}<span aria-hidden="true">↗</span></Link>}
+        {chapter.ctaLabel && chapter.ctaHref && <Link href={chapter.ctaHref} className="text-link light">{chapter.ctaLabel}<ArrowUpRight className="link-arrow" size={13} strokeWidth={1.5} aria-hidden="true" /></Link>}
       </li>)}
     </ol>
     <div className="journey-carousel-controls">
