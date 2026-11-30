@@ -1,4 +1,5 @@
 'use client';
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import Link from 'next/link';
@@ -10,7 +11,7 @@ export function Asset({label='Campaign photograph',className='',number='01',src,
   const imageSrc=src||photo?.src;
   return <div className={`asset ${className}`}>{imageSrc?<img src={imageSrc} srcSet={photo?.srcSet} sizes={photo?sizes:undefined} width={photo?.width} height={photo?.height} alt={photo?.alt||label} loading={priority?'eager':'lazy'} style={{objectPosition:position,objectFit:fit}}/>:<><span className="asset-number">K / {number}</span><span className="asset-monogram" aria-hidden="true">K</span><span className="asset-caption">{label}<small>Approved brand imagery to follow</small></span><span className="asset-corner" aria-hidden="true"/></>}</div>;
 }
-export function TextLink({href,children,light=false}:{href:string;children:React.ReactNode;light?:boolean}){return <Link href={href} className={`text-link ${light?'light':''}`}>{children}<span aria-hidden="true">↗</span></Link>;}
+export function TextLink({href,children,light=false}:{href:string;children:React.ReactNode;light?:boolean}){return <Link href={href} className={`text-link ${light?'light':''}`}>{children}<ArrowUpRight className="link-arrow" size={13} strokeWidth={1.5} aria-hidden="true" /></Link>;}
 export function Perspective() {
   const sectionRef = useRef<HTMLElement>(null);
   const [reduce, setReduce] = useState(true);
