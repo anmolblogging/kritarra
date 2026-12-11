@@ -13,7 +13,13 @@ const sortLabels: Record<Sort, string> = { featured: 'Featured', az: 'Name, A–
 const sizes = '(min-width: 990px) calc((100vw - 160px) / 4), (min-width: 750px) calc((100vw - 120px) / 2), 50vw';
 
 function applyFilters(category: string, sort: Sort, lookbook: LookbookFilter) {
-  const list = collectionPieces.filter(p => (category === 'all' || p.categories.includes(category)) && (lookbook === 'all' || p.collection === lookbook));
+  const list = collectionPieces.filter(p => {
+    if (lookbook !== 'all' && p.collection !== lookbook) return false;
+    if (category === 'all') return true;
+    // Liaison is an exclusive collection: its pieces only appear under 'liaison' (or 'all'), never in other individual category listings.
+    if (p.collection === 'liaison') return category === 'liaison';
+    return p.categories.includes(category);
+  });
   if (sort === 'az') return [...list].sort((a, b) => a.name.localeCompare(b.name));
   if (sort === 'za') return [...list].sort((a, b) => b.name.localeCompare(a.name));
   return list;
@@ -173,10 +179,15 @@ export function CollectionGrid({ category = 'all', title }: { category?: string;
         <ul className={`cl-grid cl-grid-${view}`}>
           {visible.map((p, i) => <PieceCard key={p.id} piece={p} eager={i < 4} />)}
         </ul>
-      ) : (
+      ) : sort !== 'featured' || lookbook !== 'all' ? (
         <div className="cl-empty">
           <p>No creations match these filters.</p>
           <button className="cl-more-link" onClick={() => { setSort('featured'); setLookbook('all'); }}>Clear filters</button>
+        </div>
+      ) : (
+        <div className="cl-empty">
+          <p>No creations are currently listed in this collection.</p>
+          <Link className="cl-more-link" href="/collections/liaison/">Explore Liaison</Link>
         </div>
       )}
 
