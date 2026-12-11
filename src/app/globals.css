@@ -438,7 +438,7 @@ h1,h2,h3{font-weight:400}
 .discovery-card-action{border-bottom-color:var(--gold-light)}
 .social-hover{background:rgba(73,16,30,.62)}
 .overlay-backdrop{background:rgba(28,5,10,.45)}
-.craft-story.craft-editorial{background:var(--burgundy-night)}
+.craft-story.craft-editorial{background:var(--burgundy)}
 .craft-editorial .craft-visual .asset img{filter:none}
 .craft-editorial .craft-copy{background:rgba(28,5,10,.7);border-color:rgba(228,195,134,.5)}
 .statement-editorial h2 em{font-style:normal}
@@ -481,7 +481,7 @@ h1,h2,h3{font-weight:400}
 
 /* Footer: one four-column grid. The lock-up holds column 1 beside both the newsletter and the
    link columns, which keeps the footer compact; every row shares the same columns and gaps. */
-:root .site-footer.footer-campaign{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:48px;padding:64px var(--gutter) 28px;background:#06121b}
+:root .site-footer.footer-campaign{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:48px;padding:64px var(--gutter) 28px;background:var(--burgundy)}
 :root .footer-campaign .footer-intro{display:contents}
 :root .footer-campaign :is(.footer-brand,.footer-intro .newsletter.newsletter-invitation,.footer-top,.footer-bottom){position:relative;z-index:2}
 :root .footer-campaign .footer-brand{grid-column:1;grid-row:1/3}
@@ -509,15 +509,15 @@ h1,h2,h3{font-weight:400}
  :root .footer-campaign .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
  :root .footer-campaign .footer-top>div:last-child{grid-column:1/-1}
 }
-/* Footer background: the campaign photograph alone, full-bleed, with no gradient, fade or overlay. */
-:root .footer-campaign::before{display:none}
-:root .site-footer.footer-campaign{background:#021428;overflow:hidden}
-/* The footer image covers the whole footer: plain photograph, no fade, mask or overlay. */
-:root .footer-campaign-media{inset:0;width:auto;height:auto;aspect-ratio:auto;transform:none;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none}
+/* Footer background: Kritarra burgundy with the silk campaign texture toned in. */
+:root .footer-campaign::before{display:block;background:linear-gradient(135deg,rgba(73,16,30,.55),rgba(28,5,10,.65))}
+:root .site-footer.footer-campaign{background:var(--burgundy);overflow:hidden}
+/* The footer image covers the whole footer, desaturated and blended into the burgundy ground. */
+:root .footer-campaign-media{inset:0;width:auto;height:auto;aspect-ratio:auto;transform:none;mix-blend-mode:luminosity;-webkit-mask-image:none;mask-image:none}
 :root .footer-campaign-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 /* On narrow screens the emerald would sit under the links, so the frame shows plain silk. */
 @media(max-width:900px){:root .footer-campaign-media img{object-position:22% 50%}}
-:root .footer-campaign-media img{opacity:1}
+:root .footer-campaign-media img{opacity:.25}
 
 /* Craft story: the quote sits on a small ivory note, centred over the photograph. */
 .craft-story.craft-editorial{align-items:center;justify-content:center;padding:28px}
@@ -534,8 +534,8 @@ h1,h2,h3{font-weight:400}
 @media(max-width:767px){.craft-story.craft-editorial{height:clamp(340px,50svh,420px)}}
 @media(max-width:600px){.craft-story.craft-editorial{min-height:0}}
 
-/* Footer: let the campaign image show through a little more. */
-:root .footer-campaign-media img{opacity:1}
+/* Footer: keep the campaign texture subtly visible on the burgundy ground. */
+:root .footer-campaign-media img{opacity:.25}
 
 /* Category cards: on hover the card lifts out of the row as a pop-up; its neighbours dim. */
 @media(hover:hover) and (min-width:768px){
@@ -560,7 +560,7 @@ h1,h2,h3{font-weight:400}
 /* Quote note: an ivory band running edge to edge, the line set on one line on wider screens. */
 :root .craft-story.craft-editorial{padding-left:0;padding-right:0}
 :root .craft-quote{width:100%;max-width:none;padding-inline:var(--gutter)}
-:root .craft-quote::before{inset:8px 0;border-left:0;border-right:0}
+:root .craft-quote::before{inset:10px 0;border:0;border-top:1.5px solid transparent;border-bottom:1.5px solid transparent;border-image:var(--gold-foil) 1}
 @media(min-width:900px){:root .craft-quote blockquote p{white-space:nowrap;font-size:clamp(20px,2.05vw,34px)}}
 
 /* Instagram grid: portrait tiles in the photographs' own 4:5 shape, so nothing is cropped away. */
