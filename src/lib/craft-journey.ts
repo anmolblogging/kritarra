@@ -58,13 +58,13 @@ export const craftJourneyChapters: readonly JourneyChapter[] = [
   {
     id: 'cast', number: '05', title: 'Cast',
     description: 'The model gives way to metal. Casting captures the structure of the design in gold, ready for the careful refining and assembly that follow.',
-    image: image('cast', 'Raw 18k gold ring mounting held in tongs beside its cracked investment casting mould'),
+    image: image('cast', 'Green jeweller’s wax ring model beside raw cast silver-white and 18k yellow gold ring mountings on a wooden bench peg'),
     imagePosition: '50% 50%',
   },
   {
     id: 'weld', number: '06', title: 'Weld',
     description: 'Separate elements are brought together with precisely controlled heat. Each connection is carefully finished, giving the piece its strength, continuity and final silhouette.',
-    image: image('weld', 'Master goldsmith soldering an 18k gold ring shank with a micro-torch on a charcoal block'),
+    image: image('weld', 'Macro view of a glowing 18k gold ring band heated by a micro-torch flame over a soldering brick'),
     imagePosition: '50% 52%',
   },
   {
